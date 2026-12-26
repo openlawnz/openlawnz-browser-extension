@@ -40,10 +40,10 @@ function makeRow(data) {
 	return tr;
 }
 
-const formatQuery = (legislationTitle, section) => {
-	return `{
-		legislation(title: "${legislationTitle}") {
-			legislationToCases(condition: {section: "${section}"}) {
+const formatQuery = () => {
+	return `query ($title: String!, $section: String!) {
+		legislation(title: $title) {
+			legislationToCases(condition: {section: $section}) {
 				caseId,
 				count,
 				section,
@@ -123,7 +123,11 @@ function openDialogFor(legislationTitle, section) {
 	fetch("https://api.openlaw.nz/graphql", {
 		method: "POST",
 		body: JSON.stringify({
-			query: formatQuery(legislationTitle, section),
+			query: formatQuery(),
+			variables: {
+				title: legislationTitle,
+				section: section,
+			},
 		}),
 		headers: {
 			"Content-Type": "application/json",
